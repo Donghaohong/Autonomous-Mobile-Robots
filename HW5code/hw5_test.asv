@@ -1,0 +1,23 @@
+map = load('hw5Sphere.txt');
+goal = [30 40];
+c_att = 10;
+c_rep = 1;
+Q = 1;
+
+[X,Y] = meshgrid(15:2:85, 15:2:85);
+[Ugrid,Ux,Uy] = potentialPlot(map, goal, c_att, c_rep, Q, X, Y);
+
+figure;
+contour(X, Y, Ugrid, 30);
+axis equal;
+grid on;
+title('Potential Field Contour');
+
+figure;
+quiver(X, Y, -Ux, -Uy);
+axis equal;
+grid on;
+title('Vector Field (-grad U)');
+
+hold on;
+plot(goal(1), goal(2), 'kp', 'MarkerSize', 12, 'MarkerFaceColor', 'y');
